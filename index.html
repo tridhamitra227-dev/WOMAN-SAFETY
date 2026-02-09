@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SheGuard - Women's Safety</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="home" class="screen active">
+  <h1>SheGuard</h1>
+  
+  <div class="grid">
+    <div class="card" onclick="showScreen('voiceScreen')">🎤 Voice Trigger</div>
+    <div class="card" onclick="openFakeCall()">📞 Fake Call</div>
+    <div class="card" onclick="showScreen('safestPathScreen')">🛣️ Safest Path</div>
+    <div class="card" onclick="showScreen('safeWalkMode')">🚶 Safe Journey</div>
+  </div>
+  
+  <div class="sos-container">
+    <button class="sos-btn pulse" onclick="activateSOS()">SOS</button>
+  </div>
+
+  <div class="contacts">
+    <h3>Emergency Contacts</h3>
+    <div class="contact-inputs">
+      <input id="contactName" placeholder="Name">
+      <input id="contactNumber" placeholder="WhatsApp Number">
+      <button onclick="addContact()" class="add-btn">Add Contact</button>
+    </div>
+    <ul id="contactList"></ul>
+  </div>
+</div>
+
+<div id="safeWalkMode" class="screen">
+  <div id="safeWalkInputs">
+    <h2>🚶 Safe Walk Setup</h2>
+    <p style="font-size: 13px; margin: 15px 0; color: #ccc;">Enter your estimated walk time. If you don't check-in after the timer ends, SOS triggers in 30 mins.</p>
+    <input type="number" id="walkDuration" placeholder="Minutes to walk (e.g. 20)">
+    <button class="find-path-btn" onclick="initiateTracking()">Start Monitoring</button>
+  </div>
+
+  <div id="activeTracking" style="display:none; width:100%;">
+    <div class="timer-circle">
+      <div id="trackingTimer">00:00</div>
+      <p id="trackingStatus">Monitoring...</p>
+    </div>
+    <button class="arrived-btn" onclick="confirmSafety()">I Have Arrived Safely</button>
+  </div>
+  <button class="back" onclick="stopAndExit()">← Back</button>
+</div>
+
+<div id="safestPathScreen" class="screen">
+  <h2>🛣️ Safest Path</h2>
+  <div class="route-inputs">
+    <input id="pathStart" placeholder="Start" value="My Location">
+    <input id="pathEnd" placeholder="Destination">
+    <button class="find-path-btn" onclick="getSafeRoute()">Find Safest Route</button>
+  </div>
+  <div id="path-map-wrapper"><div id="path-map">Map will prioritize main roads</div></div>
+  <button class="back" onclick="goHome()">← Back</button>
+</div>
+
+<div id="voiceScreen" class="screen">
+  <h2>🎤 Voice Activation</h2>
+  <p>Say "Help" to trigger SOS</p>
+  <div id="micIcon" class="mic-idle">🎤</div>
+  <p id="voiceStatusText">Status: Idle</p>
+  <button class="start-listen-btn" onclick="toggleListening()">Start Listening</button>
+  <button class="back" onclick="goHome()">← Back</button>
+</div>
+
+<div id="incomingCallScreen" class="screen call-screen-dark">
+    <div class="call-header"><p>Incoming Call</p><h2 id="displayCallerName">Mom</h2></div>
+    <div class="call-footer"><div class="call-actions-row">
+        <div class="action-btn decline" onclick="endCall()">✖<p>Decline</p></div>
+        <div class="action-btn accept" onclick="acceptCall()">📞<p>Accept</p></div>
+    </div></div>
+</div>
+
+<div id="fakeCall" class="screen"><h2>📞 Select Caller</h2><div id="callerList" class="caller-grid"></div><button class="back" onclick="goHome()">← Back</button></div>
+<div id="sosScreen" class="screen"><h2 class="pulse">🚨 SOS ACTIVE</h2><div id="map-wrapper"><div id="map">Locating...</div></div><button class="back" onclick="goHome()">Deactivate</button></div>
+
+<audio id="ringtone" src="ringtone.mp3" preload="auto" loop></audio>
+<script src="script.js"></script>
+</body>
+</html>

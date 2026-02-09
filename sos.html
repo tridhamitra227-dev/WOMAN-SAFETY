@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SOS Activated</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+  <h1 style="color:#ff1744;text-align:center;">🚨 SOS Activated</h1>
+  <p style="text-align:center;">Live location is being shared</p>
+
+  <!-- Map Preview -->
+  <div id="map" style="width:100%;height:280px;border-radius:16px;margin-top:20px;"></div>
+
+  <!-- Deactivate Button -->
+  <button 
+    onclick="deactivateSOS()" 
+    style="
+      margin-top:20px;
+      width:100%;
+      padding:12px;
+      border:none;
+      border-radius:12px;
+      background:#4caf50;
+      color:white;
+      font-size:16px;
+      font-weight:600;
+      cursor:pointer;
+    ">
+    Deactivate SOS
+  </button>
+
+  <p style="text-align:center;margin-top:10px;font-size:13px;color:#555;">
+    Emergency alerts will stop
+  </p>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
